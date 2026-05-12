@@ -1,43 +1,35 @@
+package Controlador;
+
 import Modelo.Modelo;
 import Vista.Vista;
 
 public class Controlador {
 
-    private Modelo modelo;
-    private Vista vista;
+    //Crear objetos de Modelo y Vista
+    Modelo modelo = new Modelo();
+    Vista vista = new Vista();
 
-    // Constructor
-    public Controlador() {
-
-        modelo = new Modelo();
-        vista = new Vista();
-    }
-
-    // Método principal
-    public void ejecutar() {
+    public void ejecutar() { //Método principal 
 
         int opcion;
 
         do {
 
-            // Mostrar menú
-            vista.mostrarMenu();
+            vista.mostrarMenu(); //Controlador pide a la Vista que muestre el menú
 
-            // Leer opción
-            opcion = vista.obtenerOpcion();
+            opcion = vista.leerOpcion();
 
-            // Verificar operaciones válidas
             if (opcion >= 1 && opcion <= 4) {
 
-                // Pedir números
-                double[] numeros = vista.obtenerNumeros();
+                System.out.print("Ingrese el primer número: ");
+                double a = vista.leerNumero();
 
-                double a = numeros[0];
-                double b = numeros[1];
-
-                double resultado = 0;
+                System.out.print("Ingrese el segundo número: ");
+                double b = vista.leerNumero();
 
                 try {
+
+                    double resultado = 0;
 
                     switch (opcion) {
 
@@ -58,7 +50,6 @@ public class Controlador {
                             break;
                     }
 
-                    // Mostrar resultado
                     vista.mostrarResultado(resultado);
 
                 } catch (ArithmeticException e) {
@@ -73,6 +64,6 @@ public class Controlador {
 
         } while (opcion != 5);
 
-        System.out.println("Programa finalizado.");
+        System.out.println("Programa finalizado");
     }
 }
